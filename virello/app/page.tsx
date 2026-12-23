@@ -2,6 +2,7 @@
 
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
+import DemoNotice from './components/DemoNotice';
 import CustomCursor from './components/CustomCursor';
 import LoadingScreen from './components/LoadingScreen';
 import Hero from './sections/Hero';
@@ -24,6 +25,7 @@ export default function Home() {
       <CustomCursor />
       <ScrollProgress />
       <Navbar />
+      <DemoNotice />
       <main>
         <Hero />
         <TrustedBy />

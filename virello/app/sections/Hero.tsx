@@ -5,7 +5,14 @@ import { useRef } from 'react';
 import { ArrowRight, Play, Sparkles, Zap, Shield, TrendingUp } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import MagneticButton from '../components/MagneticButton';
-import AnimatedCounter from '../components/AnimatedCounter';
+
+// Fixed values, so the server and the browser render the same markup.
+const particles = Array.from({ length: 20 }, (_, i) => ({
+  left: (i * 37 + 11) % 100,
+  top: (i * 53 + 7) % 100,
+  duration: 3 + (i % 5) * 0.8,
+  delay: (i % 7) * 0.45,
+}));
 
 export default function Hero() {
   const ref = useRef(null);
@@ -50,22 +57,22 @@ export default function Hero() {
 
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+        {particles.map((particle, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-white/30 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${particle.left}%`,
+              top: `${particle.top}%`,
             }}
             animate={{
               y: [0, -30, 0],
               opacity: [0.2, 0.8, 0.2],
             }}
             transition={{
-              duration: 3 + Math.random() * 4,
+              duration: particle.duration,
               repeat: Infinity,
-              delay: Math.random() * 3,
+              delay: particle.delay,
             }}
           />
         ))}
@@ -128,33 +135,12 @@ export default function Hero() {
           </MagneticButton>
         </motion.div>
 
-        {/* Stats preview */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-wrap items-center justify-center gap-8 sm:gap-16"
-        >
-          {[
-            { value: 50, suffix: '+', label: t('hero.stats.projects') },
-            { value: 30, suffix: '+', label: t('hero.stats.clients') },
-            { value: 99, suffix: '%', label: t('hero.stats.satisfaction') },
-          ].map((stat, i) => (
-            <div key={i} className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-white mb-1">
-                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-              </div>
-              <div className="text-sm text-white/60">{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
-
         {/* Badges row */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
-          className="flex flex-wrap items-center justify-center gap-4 mt-12"
+          className="flex flex-wrap items-center justify-center gap-4"
         >
           {badges.map((badge, i) => (
             <div

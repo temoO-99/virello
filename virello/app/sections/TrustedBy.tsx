@@ -5,9 +5,8 @@ import { useLanguage } from '@/hooks/useLanguage';
 import ScrollReveal from '../components/ScrollReveal';
 
 const logos = [
-  'Stripe', 'Vercel', 'Linear', 'Notion', 'Figma', 
-  'Slack', 'Discord', 'GitHub', 'Shopify', 'Airbnb',
-  'Netflix', 'Spotify', 'Stripe', 'Vercel', 'Linear',
+  'ASP.NET Core', 'React', 'Next.js', 'TypeScript', 'SQL Server',
+  'PostgreSQL', 'ERPNext', 'Frappe', 'Node.js', 'Tailwind CSS', 'MySQL',
 ];
 
 export default function TrustedBy() {

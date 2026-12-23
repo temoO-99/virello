@@ -85,7 +85,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Virello. {t('footer.rights')}
           </p>
           <div className="flex items-center gap-2 text-white/40 text-sm">
-            Crafted with <Heart size={14} className="text-red-400 fill-red-400" /> by Virello
+            Crafted with <Heart size={14} className="text-red-400 fill-red-400" /> by Hatem Mohamed
           </div>
         </div>
       </div>

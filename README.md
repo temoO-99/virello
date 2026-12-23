@@ -4,7 +4,7 @@ A bilingual (English and Arabic) website for a digital agency, with animated sec
 
 **[Live demo](https://virello-omega.vercel.app/)**
 
-> Concept demo. Virello is fictional. Its clients, statistics, projects and testimonials are sample content.
+> Concept demo. Virello is fictional. Its projects, reviews and contact details are placeholders.
 
 ![Home page of the Virello demo](docs/home.jpg)
 

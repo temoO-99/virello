@@ -31,9 +31,9 @@ export default function Contact() {
   const services = t('contact.form.services') as string[] || [];
 
   const contactInfo = [
-    { icon: Mail, label: t('contact.info.email'), href: 'mailto:hello@virello.com' },
-    { icon: Phone, label: t('contact.info.phone'), href: 'tel:+15551234567' },
-    { icon: MessageCircle, label: t('contact.info.whatsapp'), href: 'https://wa.me/15551234567' },
+    { icon: Mail, label: t('contact.info.email'), href: '#contact' },
+    { icon: Phone, label: t('contact.info.phone'), href: '#contact' },
+    { icon: MessageCircle, label: t('contact.info.whatsapp'), href: '#contact' },
     { icon: MapPin, label: t('contact.info.location'), href: '#' },
   ];
 
@@ -74,7 +74,7 @@ export default function Contact() {
                     <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
                       <item.icon className="w-5 h-5 text-accent" />
                     </div>
-                    <span className="font-medium text-primary">{item.label}</span>
+                    <span className="font-medium text-primary"><bdi>{item.label}</bdi></span>
                   </motion.a>
                 ))}
               </div>

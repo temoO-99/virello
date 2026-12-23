@@ -21,6 +21,8 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const { t, dir } = useLanguage();
+  // Over the dark hero the bar is transparent, so its text has to be light.
+  const onDark = !scrolled && !mobileOpen;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,7 +72,7 @@ export default function Navbar() {
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-accent/30 group-hover:shadow-accent/50 transition-shadow">
                 V
               </div>
-              <span className="text-xl font-bold text-primary tracking-tight">Virello</span>
+              <span className={`text-xl font-bold tracking-tight transition-colors ${onDark ? 'text-white' : 'text-primary'}`}>Virello</span>
             </a>
 
             {/* Desktop Nav */}
@@ -82,7 +84,9 @@ export default function Navbar() {
                   className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
                     activeSection === link.href.replace('#', '')
                       ? 'text-accent'
-                      : 'text-muted-text hover:text-primary'
+                      : onDark
+                        ? 'text-white/70 hover:text-white'
+                        : 'text-muted-text hover:text-primary'
                   }`}
                 >
                   {t(`nav.${link.key}`)}
@@ -101,7 +105,7 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-4">
               <LanguageSwitcher />
               <MagneticButton href="#contact">
-                <span className="px-6 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-secondary transition-colors shadow-lg shadow-primary/20">
+                <span className={`px-6 py-2.5 text-white text-sm font-semibold rounded-xl transition-colors shadow-lg shadow-primary/20 ${onDark ? 'bg-accent hover:bg-accent-hover' : 'bg-primary hover:bg-secondary'}`}>
                   {t('nav.startProject')}
                 </span>
               </MagneticButton>
@@ -112,7 +116,8 @@ export default function Navbar() {
               <LanguageSwitcher />
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="p-2 text-primary"
+                className={`p-2 transition-colors ${onDark ? 'text-white' : 'text-primary'}`}
+                aria-label="Toggle menu"
               >
                 {mobileOpen ? <X size={24} /> : <Menu size={24} />}
               </button>

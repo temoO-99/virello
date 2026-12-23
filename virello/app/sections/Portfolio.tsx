@@ -7,7 +7,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import ScrollReveal from '../components/ScrollReveal';
 
 export default function Portfolio() {
-  const [activeFilter, setActiveFilter] = useState('All');
+  const [activeFilter, setActiveFilter] = useState(0);
   const { t, dir } = useLanguage();
 
   const categories = t('portfolio.categories') as string[] || ['All', 'Websites', 'Applications', 'ERP', 'UI/UX'];
@@ -21,11 +21,11 @@ export default function Portfolio() {
     { key: '5', color: 'from-pink-600 to-rose-700' },
   ];
 
-  const filteredProjects = activeFilter === (categories[0] || 'All')
+  const filteredProjects = activeFilter === 0
     ? projects
     : projects.filter((p) => {
         const cat = t(`portfolio.projects.${p.key}.category`) as string;
-        return cat === activeFilter;
+        return cat === categories[activeFilter];
       });
 
   return (
@@ -53,12 +53,12 @@ export default function Portfolio() {
         {/* Filters */}
         <ScrollReveal delay={0.3}>
           <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((cat) => (
+            {categories.map((cat, i) => (
               <button
                 key={cat}
-                onClick={() => setActiveFilter(cat)}
+                onClick={() => setActiveFilter(i)}
                 className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                  activeFilter === cat
+                  activeFilter === i
                     ? 'bg-primary text-white shadow-lg shadow-primary/20'
                     : 'bg-light-bg text-muted-text hover:text-primary hover:bg-gray-100'
                 }`}
